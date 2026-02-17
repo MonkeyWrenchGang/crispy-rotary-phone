@@ -1,0 +1,554 @@
+{
+  "unified_payment_schema": {
+    "version": "2.0.0",
+    "description": "Universal payment schema supporting ACH, Wire, Card, Zelle, RTP, FedNow, Check, RDC, Bill Pay",
+    "examples": {
+      "ach_credit_transaction": {
+        "transaction_id": "txn_jh_20260215_001",
+        "tenant_id": "fi_chase_12345",
+        "schema_version": "2.0.0",
+        "payment_type": "ACH",
+        "payment_subtype": "ACH_CREDIT",
+        "source_system": "ipay",
+        "source_transaction_id": "ipay_txn_123456",
+        "direction": "OUTBOUND",
+        "channel": "ONLINE",
+        "amount": 1500.00,
+        "currency_code": "USD",
+        "fee_amount": 0.50,
+        "fee_breakdown": [
+          {
+            "type": "PROCESSING_FEE",
+            "amount": 0.50,
+            "description": "ACH processing fee"
+          }
+        ],
+        "status": "SETTLED",
+        "status_detail": {
+          "current_state": "SETTLED",
+          "state_transition_timestamp": "2026-02-16T09:00:00Z",
+          "reason_code": "0000",
+          "reason_description": "Successful transaction"
+        },
+        "timeline": {
+          "requested_datetime": "2026-02-15T14:30:00Z",
+          "submitted_datetime": "2026-02-15T14:30:15Z",
+          "acknowledged_datetime": "2026-02-15T14:30:30Z",
+          "expected_settlement_datetime": "2026-02-16T09:00:00Z",
+          "settled_datetime": "2026-02-16T09:00:00Z",
+          "transaction_date": "2026-02-15",
+          "effective_date": "2026-02-15",
+          "settlement_date": "2026-02-16"
+        },
+        "originating_party": {
+          "party_id": "party_orig_001",
+          "party_type": "ACCOUNT",
+          "identifier_type": "ACCOUNT_TOKEN",
+          "identifier_value": "tok_acc_9876543210XXXXXX",
+          "name": null,
+          "routing_number_token": "tok_rtn_021000021XXX",
+          "country_code": "US"
+        },
+        "beneficiary_party": {
+          "party_id": "party_ben_001",
+          "party_type": "ACCOUNT",
+          "identifier_type": "ACCOUNT_TOKEN",
+          "identifier_value": "tok_acc_1234567890XXXXXX",
+          "name": null,
+          "routing_number_token": "tok_rtn_021000248XXX",
+          "country_code": "US"
+        },
+        "compliance": {
+          "status": "APPROVED",
+          "aml_screening_status": "PASSED",
+          "sanction_check_status": "PASSED",
+          "fraud_check_status": "PASSED",
+          "flags": []
+        },
+        "payment_details": {
+          "payment_type": "ACH",
+          "ach_trace_number": "000111000001",
+          "ach_batch_number": "000001",
+          "entry_class_code": "PPD",
+          "sec_code": "PPD",
+          "standard_entry_class_name": "Prearranged Payment and Deposit",
+          "debit_credit_indicator": "CREDIT",
+          "ach_effective_entry_date": "2026-02-16",
+          "return_details": {
+            "is_returned": false,
+            "return_code": null,
+            "return_reason": null,
+            "return_datetime": null
+          },
+          "addenda_records": []
+        },
+        "cdc_metadata": {
+          "cdc_sequence_id": "cdc_seq_20260215_001",
+          "cdc_operation": "I",
+          "cdc_timestamp": "2026-02-15T14:30:00Z",
+          "cdc_source_system": "ipay",
+          "cdc_load_timestamp": "2026-02-15T14:30:10Z"
+        },
+        "audit": {
+          "created_datetime": "2026-02-15T14:30:00Z",
+          "created_by": "system",
+          "updated_datetime": null,
+          "updated_by": null,
+          "record_version": 1
+        }
+      },
+      "wire_domestic_transaction": {
+        "transaction_id": "txn_jh_20260215_002",
+        "tenant_id": "fi_bofa_67890",
+        "schema_version": "2.0.0",
+        "payment_type": "WIRE",
+        "payment_subtype": "WIRE_DOMESTIC",
+        "source_system": "jack_henry_wires",
+        "source_transaction_id": "wire_txn_654321",
+        "direction": "OUTBOUND",
+        "channel": "BRANCH",
+        "amount": 50000.00,
+        "currency_code": "USD",
+        "fee_amount": 15.00,
+        "fee_breakdown": [
+          {
+            "type": "WIRE_FEE",
+            "amount": 15.00,
+            "description": "Domestic wire transfer fee"
+          }
+        ],
+        "status": "SETTLED",
+        "status_detail": {
+          "current_state": "SETTLED",
+          "state_transition_timestamp": "2026-02-15T15:45:00Z",
+          "reason_code": "0000",
+          "reason_description": "Wire delivered"
+        },
+        "timeline": {
+          "requested_datetime": "2026-02-15T09:30:00Z",
+          "submitted_datetime": "2026-02-15T09:30:30Z",
+          "acknowledged_datetime": "2026-02-15T09:31:00Z",
+          "expected_settlement_datetime": "2026-02-15T15:00:00Z",
+          "settled_datetime": "2026-02-15T15:45:00Z",
+          "transaction_date": "2026-02-15",
+          "effective_date": "2026-02-15",
+          "settlement_date": "2026-02-15"
+        },
+        "originating_party": {
+          "party_id": "party_orig_002",
+          "party_type": "ACCOUNT",
+          "identifier_type": "ACCOUNT_TOKEN",
+          "identifier_value": "tok_acc_wire_orig_001",
+          "name": null,
+          "routing_number_token": "tok_rtn_021000021XXX",
+          "country_code": "US"
+        },
+        "beneficiary_party": {
+          "party_id": "party_ben_002",
+          "party_type": "ACCOUNT",
+          "identifier_type": "ACCOUNT_TOKEN",
+          "identifier_value": "tok_acc_wire_ben_001",
+          "name": null,
+          "routing_number_token": "tok_rtn_021000248XXX",
+          "country_code": "US"
+        },
+        "compliance": {
+          "status": "APPROVED",
+          "aml_screening_status": "PASSED",
+          "sanction_check_status": "PASSED",
+          "fraud_check_status": "PASSED",
+          "flags": []
+        },
+        "payment_details": {
+          "payment_type": "WIRE",
+          "wire_type": "DOMESTIC",
+          "fed_reference_number": "FED123ABC456789",
+          "sending_bank_routing": "021000021",
+          "receiving_bank_routing": "021000248",
+          "receiving_bank_name": "Wells Fargo Bank",
+          "beneficiary_bank_routing": "021000248",
+          "beneficiary_bank_name": "Wells Fargo",
+          "intermediary_bank_routing": null,
+          "intermediary_bank_name": null,
+          "sender_to_receiver_information": "Payment for Invoice #INV-2026-0015",
+          "charges_borne_by": "SENDER",
+          "exchange_rate": null,
+          "foreign_amount": null,
+          "foreign_currency": null,
+          "purpose_code": "PAMT",
+          "regulatory_reporting_code": null
+        },
+        "cdc_metadata": {
+          "cdc_sequence_id": "cdc_seq_20260215_002",
+          "cdc_operation": "I",
+          "cdc_timestamp": "2026-02-15T09:30:00Z",
+          "cdc_source_system": "jack_henry_wires",
+          "cdc_load_timestamp": "2026-02-15T09:30:10Z"
+        },
+        "audit": {
+          "created_datetime": "2026-02-15T09:30:00Z",
+          "created_by": "teller_jane_doe",
+          "updated_datetime": null,
+          "updated_by": null,
+          "record_version": 1
+        }
+      },
+      "card_debit_transaction": {
+        "transaction_id": "txn_jh_20260215_003",
+        "tenant_id": "fi_citi_11111",
+        "schema_version": "2.0.0",
+        "payment_type": "CARD",
+        "payment_subtype": "CARD_DEBIT",
+        "source_system": "cps",
+        "source_transaction_id": "card_txn_987654",
+        "direction": "INBOUND",
+        "channel": "ATM",
+        "amount": 200.00,
+        "currency_code": "USD",
+        "fee_amount": 0.00,
+        "fee_breakdown": [],
+        "status": "SETTLED",
+        "status_detail": {
+          "current_state": "SETTLED",
+          "state_transition_timestamp": "2026-02-15T15:20:00Z",
+          "reason_code": "0000",
+          "reason_description": "Transaction approved"
+        },
+        "timeline": {
+          "requested_datetime": "2026-02-15T14:15:30Z",
+          "submitted_datetime": "2026-02-15T14:15:35Z",
+          "acknowledged_datetime": "2026-02-15T14:15:40Z",
+          "expected_settlement_datetime": "2026-02-15T23:59:59Z",
+          "settled_datetime": "2026-02-15T15:20:00Z",
+          "transaction_date": "2026-02-15",
+          "effective_date": "2026-02-15",
+          "settlement_date": "2026-02-15"
+        },
+        "originating_party": {
+          "party_id": "party_card_holder_001",
+          "party_type": "CARDHOLDER",
+          "identifier_type": "CARD_TOKEN",
+          "identifier_value": "tok_card_4532XXXXXXXXXX",
+          "name": null,
+          "routing_number_token": null,
+          "country_code": "US"
+        },
+        "beneficiary_party": {
+          "party_id": "party_atm_001",
+          "party_type": "ATM",
+          "identifier_type": "ATM_ID",
+          "identifier_value": "atm_5678",
+          "name": "Downtown ATM",
+          "routing_number_token": null,
+          "country_code": "US"
+        },
+        "compliance": {
+          "status": "APPROVED",
+          "aml_screening_status": "PASSED",
+          "sanction_check_status": "PASSED",
+          "fraud_check_status": "PASSED",
+          "flags": []
+        },
+        "payment_details": {
+          "payment_type": "CARD",
+          "card_type": "DEBIT",
+          "card_brand": "VISA",
+          "card_last_four": "1234",
+          "card_token": "tok_card_4532XXXXXXXXXX",
+          "auth_code": "654321",
+          "merchant_category_code": "6211",
+          "merchant_name": "Downtown ATM",
+          "merchant_id": "atm_5678",
+          "transaction_reference": "ref_atm_5678_20260215",
+          "card_present": true,
+          "card_entry_mode": "PIN_DEBIT",
+          "mcc": "6211",
+          "issuer_response_code": "00",
+          "issuer_response_text": "Approved",
+          "acquirer_reference": "acq_ref_atm_001"
+        },
+        "cdc_metadata": {
+          "cdc_sequence_id": "cdc_seq_20260215_003",
+          "cdc_operation": "I",
+          "cdc_timestamp": "2026-02-15T14:15:30Z",
+          "cdc_source_system": "cps",
+          "cdc_load_timestamp": "2026-02-15T14:15:40Z"
+        },
+        "audit": {
+          "created_datetime": "2026-02-15T14:15:30Z",
+          "created_by": "system",
+          "updated_datetime": null,
+          "updated_by": null,
+          "record_version": 1
+        }
+      },
+      "zelle_p2p_transaction": {
+        "transaction_id": "txn_jh_20260215_004",
+        "tenant_id": "fi_us_bank_22222",
+        "schema_version": "2.0.0",
+        "payment_type": "ZELLE",
+        "payment_subtype": "ZELLE_P2P",
+        "source_system": "banno",
+        "source_transaction_id": "zelle_txn_111222",
+        "direction": "OUTBOUND",
+        "channel": "MOBILE",
+        "amount": 75.00,
+        "currency_code": "USD",
+        "fee_amount": 0.00,
+        "fee_breakdown": [],
+        "status": "SETTLED",
+        "status_detail": {
+          "current_state": "SETTLED",
+          "state_transition_timestamp": "2026-02-15T16:00:00Z",
+          "reason_code": "0000",
+          "reason_description": "Zelle payment completed"
+        },
+        "timeline": {
+          "requested_datetime": "2026-02-15T15:45:00Z",
+          "submitted_datetime": "2026-02-15T15:45:05Z",
+          "acknowledged_datetime": "2026-02-15T15:45:10Z",
+          "expected_settlement_datetime": "2026-02-15T16:00:00Z",
+          "settled_datetime": "2026-02-15T16:00:00Z",
+          "transaction_date": "2026-02-15",
+          "effective_date": "2026-02-15",
+          "settlement_date": "2026-02-15"
+        },
+        "originating_party": {
+          "party_id": "party_zelle_orig_001",
+          "party_type": "ZELLE_USER",
+          "identifier_type": "ZELLE_ID",
+          "identifier_value": "tok_zelle_user_001",
+          "name": null,
+          "routing_number_token": null,
+          "country_code": "US"
+        },
+        "beneficiary_party": {
+          "party_id": "party_zelle_ben_001",
+          "party_type": "ZELLE_USER",
+          "identifier_type": "ZELLE_ID",
+          "identifier_value": "tok_zelle_user_002",
+          "name": null,
+          "routing_number_token": null,
+          "country_code": "US"
+        },
+        "compliance": {
+          "status": "APPROVED",
+          "aml_screening_status": "PASSED",
+          "sanction_check_status": "PASSED",
+          "fraud_check_status": "PASSED",
+          "flags": []
+        },
+        "payment_details": {
+          "payment_type": "ZELLE",
+          "zelle_reference_id": "zl_ref_20260215_001",
+          "request_for_payment_id": null,
+          "request_for_payment_status": null,
+          "transaction_status": "COMPLETED",
+          "network_reference": "zl_net_ref_20260215_001",
+          "proxy_value": "555-123-4567",
+          "proxy_type": "PHONE"
+        },
+        "cdc_metadata": {
+          "cdc_sequence_id": "cdc_seq_20260215_004",
+          "cdc_operation": "I",
+          "cdc_timestamp": "2026-02-15T15:45:00Z",
+          "cdc_source_system": "banno",
+          "cdc_load_timestamp": "2026-02-15T15:45:10Z"
+        },
+        "audit": {
+          "created_datetime": "2026-02-15T15:45:00Z",
+          "created_by": "system",
+          "updated_datetime": null,
+          "updated_by": null,
+          "record_version": 1
+        }
+      },
+      "rtp_instant_payment": {
+        "transaction_id": "txn_jh_20260215_005",
+        "tenant_id": "fi_key_bank_33333",
+        "schema_version": "2.0.0",
+        "payment_type": "RTP",
+        "payment_subtype": "RTP_INSTANT",
+        "source_system": "jha_paycenter",
+        "source_transaction_id": "rtp_txn_333444",
+        "direction": "OUTBOUND",
+        "channel": "API",
+        "amount": 2500.00,
+        "currency_code": "USD",
+        "fee_amount": 2.50,
+        "fee_breakdown": [
+          {
+            "type": "RTP_FEE",
+            "amount": 2.50,
+            "description": "Real-time payment network fee"
+          }
+        ],
+        "status": "SETTLED",
+        "status_detail": {
+          "current_state": "SETTLED",
+          "state_transition_timestamp": "2026-02-15T13:20:00Z",
+          "reason_code": "0000",
+          "reason_description": "RTP delivery confirmed"
+        },
+        "timeline": {
+          "requested_datetime": "2026-02-15T13:15:00Z",
+          "submitted_datetime": "2026-02-15T13:15:05Z",
+          "acknowledged_datetime": "2026-02-15T13:15:10Z",
+          "expected_settlement_datetime": "2026-02-15T13:20:00Z",
+          "settled_datetime": "2026-02-15T13:20:00Z",
+          "transaction_date": "2026-02-15",
+          "effective_date": "2026-02-15",
+          "settlement_date": "2026-02-15"
+        },
+        "originating_party": {
+          "party_id": "party_rtp_orig_001",
+          "party_type": "ACCOUNT",
+          "identifier_type": "ACCOUNT_TOKEN",
+          "identifier_value": "tok_rtp_acc_orig_001",
+          "name": null,
+          "routing_number_token": "tok_rtn_021000021XXX",
+          "country_code": "US"
+        },
+        "beneficiary_party": {
+          "party_id": "party_rtp_ben_001",
+          "party_type": "ACCOUNT",
+          "identifier_type": "ACCOUNT_TOKEN",
+          "identifier_value": "tok_rtp_acc_ben_001",
+          "name": null,
+          "routing_number_token": "tok_rtn_021000248XXX",
+          "country_code": "US"
+        },
+        "compliance": {
+          "status": "APPROVED",
+          "aml_screening_status": "PASSED",
+          "sanction_check_status": "PASSED",
+          "fraud_check_status": "PASSED",
+          "flags": []
+        },
+        "payment_details": {
+          "payment_type": "RTP",
+          "rtp_identification": "rtp_id_20260215_001",
+          "instructing_agent_routing": "021000021",
+          "instructed_agent_routing": "021000248",
+          "clearing_system_reference": "rtp_clear_ref_20260215_001",
+          "rtp_status": "ACCEPTED",
+          "payer_information": {
+            "name": null,
+            "identification": "tok_rtp_payer_001"
+          },
+          "payee_information": {
+            "name": null,
+            "identification": "tok_rtp_payee_001"
+          },
+          "remittance_information": "Invoice payment - Project Alpha",
+          "purpose_code": "PAMT"
+        },
+        "cdc_metadata": {
+          "cdc_sequence_id": "cdc_seq_20260215_005",
+          "cdc_operation": "I",
+          "cdc_timestamp": "2026-02-15T13:15:00Z",
+          "cdc_source_system": "jha_paycenter",
+          "cdc_load_timestamp": "2026-02-15T13:15:10Z"
+        },
+        "audit": {
+          "created_datetime": "2026-02-15T13:15:00Z",
+          "created_by": "system",
+          "updated_datetime": null,
+          "updated_by": null,
+          "record_version": 1
+        }
+      },
+      "billpay_scheduled": {
+        "transaction_id": "txn_jh_20260215_006",
+        "tenant_id": "fi_capital_one_44444",
+        "schema_version": "2.0.0",
+        "payment_type": "BILLPAY",
+        "payment_subtype": "BILLPAY_SCHEDULED",
+        "source_system": "ipay",
+        "source_transaction_id": "billpay_txn_555666",
+        "direction": "OUTBOUND",
+        "channel": "ONLINE",
+        "amount": 125.50,
+        "currency_code": "USD",
+        "fee_amount": 0.00,
+        "fee_breakdown": [],
+        "status": "PROCESSED",
+        "status_detail": {
+          "current_state": "PROCESSED",
+          "state_transition_timestamp": "2026-02-15T14:00:00Z",
+          "reason_code": "0000",
+          "reason_description": "Bill payment scheduled for delivery"
+        },
+        "timeline": {
+          "requested_datetime": "2026-02-14T10:30:00Z",
+          "submitted_datetime": "2026-02-14T10:30:10Z",
+          "acknowledged_datetime": "2026-02-14T10:30:20Z",
+          "expected_settlement_datetime": "2026-02-20T09:00:00Z",
+          "settled_datetime": null,
+          "transaction_date": "2026-02-14",
+          "effective_date": "2026-02-20",
+          "settlement_date": null
+        },
+        "originating_party": {
+          "party_id": "party_billpay_orig_001",
+          "party_type": "ACCOUNT",
+          "identifier_type": "ACCOUNT_TOKEN",
+          "identifier_value": "tok_acc_billpay_orig_001",
+          "name": null,
+          "routing_number_token": "tok_rtn_021000021XXX",
+          "country_code": "US"
+        },
+        "beneficiary_party": {
+          "party_id": "party_biller_001",
+          "party_type": "BILLER",
+          "identifier_type": "BILLER_ID",
+          "identifier_value": "biller_elec_company_001",
+          "name": "Electric Company",
+          "routing_number_token": null,
+          "country_code": "US"
+        },
+        "compliance": {
+          "status": "APPROVED",
+          "aml_screening_status": "PASSED",
+          "sanction_check_status": "PASSED",
+          "fraud_check_status": "PASSED",
+          "flags": []
+        },
+        "payment_details": {
+          "payment_type": "BILLPAY",
+          "bill_pay_reference": "bp_ref_20260215_001",
+          "biller_id": "biller_elec_company_001",
+          "biller_name": "City Electric Company",
+          "biller_account_number_token": "tok_biller_acc_elec_001",
+          "payment_method": "ACH",
+          "delivery_method": "ELECTRONIC",
+          "scheduled_delivery_date": "2026-02-20",
+          "actual_delivery_date": null,
+          "bill_reference_number": "bill_ref_cust_123456",
+          "amount": 125.50,
+          "transaction_status": "SCHEDULED",
+          "recurring_details": {
+            "is_recurring": false,
+            "frequency": null,
+            "end_date": null,
+            "occurrence_number": null
+          }
+        },
+        "cdc_metadata": {
+          "cdc_sequence_id": "cdc_seq_20260215_006",
+          "cdc_operation": "I",
+          "cdc_timestamp": "2026-02-14T10:30:00Z",
+          "cdc_source_system": "ipay",
+          "cdc_load_timestamp": "2026-02-14T10:30:20Z"
+        },
+        "audit": {
+          "created_datetime": "2026-02-14T10:30:00Z",
+          "created_by": "system",
+          "updated_datetime": null,
+          "updated_by": null,
+          "record_version": 1
+        }
+      }
+    }
+  }
+}

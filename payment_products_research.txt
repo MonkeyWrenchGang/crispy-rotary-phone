@@ -1,0 +1,743 @@
+Jack Henry Payment Products
+
+& Supported Payment Types
+
+Research Reference for JHBI Data-as-a-Service Platform
+
+February 2026
+
+1. Executive Summary
+
+Jack Henry & Associates (NASDAQ: JKHY) serves approximately 9,000 financial institutions with technology solutions and payment processing services. Their Payments segment—one of four business segments—provides a comprehensive suite spanning card processing, ACH, wires, bill pay, instant payments, remote deposit capture, and merchant services. This document catalogs every payment product and payment type identified across the Jack Henry ecosystem to inform the unified payment schema design for JHBI.
+
+For JHBI, these products represent the source applications from which change data capture (CDC) will feed the raw zone. Understanding the full breadth of payment types and rails is essential for designing a unified schema that can normalize data across ACH, Wire, Card (credit, debit, prepaid, gift), Zelle, RTP, FedNow, check, P2P, A2A, B2B, and bill pay transactions.
+
+2. Jack Henry Payment Product Groups
+
+Jack Henry organizes its payment offerings into several product groups. After the 2022 brand refresh, all products are marketed under the Jack Henry name (Symitar was preserved for the credit union core). The major product groups are:
+
+Product Group
+
+Description
+
+iPay Solutions
+
+Industry-leading bill pay platform used by ~3,400 FIs. Includes Consumer Bill Pay, Business Bill Pay, P2P, and CardPay.
+
+JHA PayCenter
+
+Faster payments hub connecting FIs to RTP, FedNow, Zelle, and Payrailz Pay a Person. Smart routing (Rail Finder) across instant payment rails.
+
+Payrailz Platform
+
+Acquired 2022. Next-gen digital payments: bill pay, P2P (Pay a Person), A2A (Transfer Money), loan payments, disbursements.
+
+Enterprise Payment Solutions (EPS)
+
+Payment engine for businesses: Check 21, ACH, card acceptance, RDC. Includes SmartPay suite (Biller Direct, Express, mRDC).
+
+Card Processing Solutions (CPS)
+
+Full card issuing and processing: debit, credit, prepaid, gift. ATM driving, EMV chip, digital issuance, instant issue.
+
+Jack Henry Wires
+
+Cloud-native wire transfer solution: domestic (FedWire) and international (via Corpay). Supports ISO 20022 / FAIM 4.0.
+
+JHA SmartPay Platform
+
+Business payment acceptance: online payments, donations, B2B/B2V disbursements, remittance processing.
+
+Tap2Local
+
+NEW (2025). SMB card acceptance via tap-to-pay on iOS/Android. Built with Moov. Debit and credit card acceptance, QR codes, payment links.
+
+Banno Digital Platform
+
+Digital banking platform with embedded payments: transfers, bill pay, Zelle, P2P integrated into mobile/online banking.
+
+Business Payment Solutions
+
+B2B/B2V via JHA Money Center: ACH vendor payments, same-day ACH, remittance (RemitPlus Express), government payments.
+
+3. Payment Types & Rails — Comprehensive Catalog
+
+The following is a comprehensive catalog of every payment type and rail identified across Jack Henry’s product suite. This maps directly to the payment types that JHBI will need to unify in the normalized schema.
+
+3.1 ACH (Automated Clearing House)
+
+Products: iPay Solutions, EPS, Business Payment Solutions, Payrailz, JHA Money Center
+
+Rails: ACH Network (NACHA), Same-Day ACH
+
+ACH Type
+
+Direction
+
+Use Case
+
+ACH Credit
+
+Originator pushes funds to receiver
+
+Payroll, vendor payments, tax refunds, direct deposit
+
+ACH Debit
+
+Originator pulls funds from receiver
+
+Bill payments, loan payments, recurring charges
+
+Same-Day ACH Credit
+
+Same business day settlement
+
+Urgent payroll, time-sensitive vendor payments
+
+Same-Day ACH Debit
+
+Same business day settlement
+
+Expedited bill collection, premium payments
+
+ACH Origination
+
+FI originates on behalf of commercial customer
+
+Commercial ACH services for business banking
+
+ACH Receipt/Processing
+
+FI receives and posts incoming ACH
+
+Incoming payroll, payments to accountholders
+
+3.2 Wire Transfers
+
+Products: Jack Henry Wires (cloud-native), integrated with core platforms
+
+Rails: FedWire Funds Service (domestic), SWIFT/Corpay (international)
+
+Wire Type
+
+Details
+
+Notes
+
+Domestic Outgoing
+
+FedWire Funds Service (FedLine Advantage / FedLine Direct)
+
+Same-day, irrevocable. ISO 20022 / FAIM 4.0 compliant.
+
+Domestic Incoming
+
+Received via FedWire
+
+Posted to accountholder DDA/savings
+
+International Outgoing
+
+Via Corpay Cross-Border Solutions (exclusive since Sept 2023)
+
+FX conversion, multi-currency. Corpay developing digital wallet enhancements.
+
+International Incoming
+
+Received via correspondent banking / SWIFT
+
+May involve intermediary banks
+
+3.3 Card Payments
+
+Products: Card Processing Solutions (CPS), Tap2Local, iPay CardPay, EPS
+
+Rails: Visa, Mastercard, Discover, Amex networks; PIN debit networks
+
+Card Type
+
+Sub-Types
+
+Entry Modes
+
+Notes
+
+Credit Card
+
+Consumer, Commercial, Rewards
+
+Chip (EMV), Contactless (NFC), E-commerce, MOTO
+
+Full-service and self-managed programs. Digital issuance to wallets.
+
+Debit Card
+
+Signature debit, PIN debit
+
+Chip, Contactless, ATM, POS, E-commerce
+
+Largest switch processor in US for CU. Instant issue available.
+
+Prepaid Card
+
+Payroll, Reloadable, General Purpose
+
+Same as debit
+
+Via TransCard partnership. Revenue-generating for FIs.
+
+Gift Card
+
+Closed-loop, Open-loop
+
+POS, E-commerce
+
+Part of TransCard prepaid suite. Branded for FI.
+
+Virtual Card
+
+Single-use, Digital wallet provisioned
+
+E-commerce, In-app
+
+Digital Issuance to Apple Pay, Google Pay, Samsung Pay.
+
+Card-Present (Tap2Local)
+
+Debit and Credit acceptance
+
+Tap-to-pay (NFC), QR Code, Payment Links
+
+NEW 2025. SMB merchant acceptance via mobile device.
+
+Card transaction types to model in JHBI: purchases, returns/refunds, chargebacks, chargeback reversals, authorizations, settlements, cash advances, balance inquiries, ATM withdrawals, ATM deposits, card-funded bill payments (iPay CardPay).
+
+3.4 Instant / Real-Time Payments
+
+Products: JHA PayCenter (hub), Payrailz, Banno
+
+Rails: RTP Network (The Clearing House), FedNow Service (Federal Reserve)
+
+Jack Henry defines “instant payments” as transactions that are 24/7/365, good funds, irrevocable, credit-push only, and available to the end user immediately (typically within seconds).
+
+Rail / Type
+
+Direction
+
+Details
+
+RTP Send
+
+Credit push (outgoing)
+
+Immediate, irrevocable. Fed Account Mgmt automates drawdown.
+
+RTP Receive
+
+Credit push (incoming)
+
+Must be available to recipient within seconds.
+
+RTP Request for Payment
+
+Request to pay (incoming/outgoing)
+
+Payer receives request, approves, then RTP credit push executes.
+
+FedNow Send
+
+Credit push (outgoing)
+
+Federal Reserve rail. Went live July 2023. JH among first providers.
+
+FedNow Receive
+
+Credit push (incoming)
+
+1.3M+ transactions settled Q1 2025 (43% QoQ growth).
+
+FedNow Request for Payment
+
+Request to pay
+
+Similar to RTP RfP but on FedNow rail.
+
+PayCenter Rail Finder automatically selects between RTP and FedNow based on FI-configured preferences and recipient reachability.
+
+3.5 Zelle
+
+Products: JHA PayCenter, Banno, integrated with Zelle Network
+
+Rail: Zelle Network (closed-loop; both sender and receiver must be enrolled)
+
+Type
+
+Direction
+
+Details
+
+Zelle Send
+
+P2P outgoing
+
+Consumer sends to another enrolled Zelle user. Funds typically available in minutes.
+
+Zelle Receive
+
+P2P incoming
+
+Consumer receives from another Zelle user.
+
+Zelle Commercial Send
+
+Business to consumer
+
+Commercial accountholders can send via Zelle.
+
+Zelle Commercial Receive
+
+Consumer/business to business
+
+Business receives Zelle payments.
+
+Token Validation
+
+Compliance check
+
+JH provides token validation for Zelle compliance.
+
+3.6 Person-to-Person (P2P) & Account-to-Account (A2A)
+
+Products: Payrailz Pay a Person, Payrailz Transfer Money, iPay P2P
+
+Type
+
+Details
+
+Rails Used
+
+Pay a Person (Open-Loop P2P)
+
+Recipient does NOT need to be enrolled. Uses mobile number or email. Funds to checking, savings, or debit card.
+
+ACH, debit card rails, RTP, FedNow (configurable)
+
+Transfer Money (A2A)
+
+External account-to-account transfers between accountholder’s own accounts at different FIs.
+
+ACH (same-day or standard)
+
+iPay P2P
+
+Legacy P2P leveraging iPay infrastructure.
+
+ACH-based
+
+Internal A2A
+
+Transfer between accounts at same FI.
+
+Book transfer (on-us)
+
+3.7 Bill Pay
+
+Products: iPay Consumer Bill Pay, iPay Business Bill Pay, Payrailz Pay a Bill, iPay CardPay
+
+Type
+
+Details
+
+Funding Methods
+
+Consumer Bill Pay
+
+Single payments, recurring payments, expedited payments.
+
+Checking/savings (ACH), credit/debit card (CardPay)
+
+Business Bill Pay
+
+SMB bill payment with additional controls and approvals.
+
+Business checking (ACH)
+
+Card-Funded Bill Pay (CardPay)
+
+Near real-time bill payment using credit or debit card as funding source.
+
+Credit card, debit card
+
+Gift Checks
+
+Bill pay feature for sending gift payments.
+
+Checking/savings
+
+Donations
+
+Online donation acceptance via hosted payment page.
+
+Checking, savings, cards, PayPal
+
+Voice-Driven Payments
+
+Bill pay initiated via voice/phone channel.
+
+Checking/savings
+
+3.8 Check / RDC
+
+Products: EPS, Consumer RDC, Ensenta RDC, SmartPay mRDC, Positive Pay, AlertCenter
+
+Type
+
+Details
+
+Processing
+
+Check 21 / Image Cash Letter
+
+Check truncation and electronic image exchange.
+
+Image replacement document (IRD)
+
+Consumer Mobile RDC
+
+Consumer deposits check via smartphone camera.
+
+Image capture, 200+ risk filters (Ensenta)
+
+Commercial RDC
+
+Business deposits checks via scanner or mobile.
+
+Higher volumes, configurable hold codes
+
+SmartPay mRDC
+
+Mobile remote deposit for commercial customers.
+
+Smartphone/tablet based
+
+ACH-Converted Check
+
+Paper check converted to ACH transaction.
+
+EPS processes as ACH debit
+
+Positive Pay
+
+FI matches presented checks against issued-check file.
+
+Fraud prevention; includes ACH Positive Pay
+
+3.9 Business-to-Business / Business-to-Vendor
+
+Products: JHA Money Center, Business Payment Solutions, SmartPay Platform
+
+Type
+
+Details
+
+Rails
+
+B2V ACH Disbursement
+
+Vendor/supplier payments via ACH.
+
+ACH Credit, Same-Day ACH
+
+Payroll Disbursement
+
+Employee payroll via ACH or instant payments.
+
+ACH, RTP, FedNow
+
+B2B Instant Payment
+
+Urgent vendor payments via instant rails.
+
+RTP, FedNow (via Victor Technologies alliance)
+
+Remittance (RemitPlus Express)
+
+Hosted remittance processing for businesses.
+
+ACH, check
+
+Government Payments
+
+Government entity payment acceptance.
+
+ACH, card, check
+
+Integrated Receivables
+
+Consolidated receivables, payment, and remittance info.
+
+Multi-rail: ACH, check, card, wire
+
+3.10 Merchant / Card Acceptance
+
+Products: Tap2Local, EPS Card Gateway, Hosted Online Payments
+
+Type
+
+Details
+
+Entry Modes
+
+Tap-to-Pay (Tap2Local)
+
+SMB accepts debit/credit via NFC on mobile device.
+
+Contactless (NFC) on iOS/Android
+
+QR Code Payment
+
+Customer scans QR to pay merchant.
+
+Camera scan, mobile
+
+Payment Links
+
+Merchant sends payment link to customer.
+
+E-commerce / remote
+
+Card Gateway (EPS)
+
+PCI-compliant gateway connecting to card processors.
+
+Card-present, card-not-present
+
+Hosted Online Payments
+
+Website-embedded payment acceptance for businesses.
+
+E-commerce
+
+PayNearMe Cash
+
+Digitized cash payment acceptance.
+
+In-person cash at retail locations
+
+PayPal
+
+Accepted via SmartPay Biller Direct.
+
+Digital wallet
+
+3.11 ATM / ITM
+
+Products: Card Processing Solutions (CPS) ATM Driving
+
+Type
+
+Details
+
+ATM Cash Withdrawal
+
+Standard debit card cash withdrawal at ATM/ITM.
+
+ATM Cash Deposit
+
+Cash and check deposits at ATM/ITM.
+
+ATM Balance Inquiry
+
+Account balance check at ATM.
+
+ATM Transfer
+
+Account-to-account transfer at ATM.
+
+Surcharge-Free Network
+
+One of largest CU surcharge-free ATM networks in US.
+
+4. Implications for JHBI Unified Payment Schema
+
+Based on this research, the JHBI unified payment schema should account for the following dimensions:
+
+4.1 Payment Rail / Network
+
+ACH (NACHA) — standard and same-day
+
+FedWire Funds Service (domestic wires)
+
+SWIFT / Corpay (international wires)
+
+RTP Network (The Clearing House)
+
+FedNow Service (Federal Reserve)
+
+Zelle Network
+
+Card Networks (Visa, Mastercard, Discover, Amex)
+
+PIN Debit Networks
+
+Check 21 / Image Cash Letter
+
+Book Transfer (on-us / internal)
+
+PayNearMe (cash digitization)
+
+PayPal
+
+4.2 Payment Type Categories
+
+ACH Credit / Debit (standard, same-day)
+
+Wire (domestic, international)
+
+Card Purchase (credit, debit, prepaid, gift, virtual)
+
+Card Refund / Chargeback / Reversal
+
+Card Cash Advance / ATM Withdrawal
+
+Instant Payment (RTP credit push, FedNow credit push)
+
+Request for Payment (RTP RfP, FedNow RfP)
+
+Zelle P2P (send, receive)
+
+Open-Loop P2P (Payrailz Pay a Person)
+
+A2A Transfer (internal, external via Payrailz Transfer Money)
+
+Bill Payment (consumer, business, card-funded)
+
+Check Deposit (RDC mobile, commercial, Check 21)
+
+Check-to-ACH Conversion
+
+B2B/B2V Disbursement (ACH, instant, wire)
+
+Payroll Disbursement
+
+Merchant Card Acceptance (tap, QR, link, gateway)
+
+Cash Payment (PayNearMe)
+
+Donation / Online Payment Acceptance
+
+4.3 Key Schema Attributes to Consider
+
+Payment Rail / Network (which network carried the transaction)
+
+Payment Type (ACH, wire, card, instant, check, P2P, etc.)
+
+Payment Sub-Type (credit vs debit, domestic vs international, etc.)
+
+Direction (inbound, outbound, on-us)
+
+Origination Channel (mobile, online, branch, ATM, API, phone)
+
+Source Product / Application (iPay, PayCenter, EPS, CPS, Wires, etc.)
+
+Funding Source (DDA, savings, credit card, debit card, cash)
+
+Settlement Speed (standard, same-day, next-day, instant)
+
+Amount, Currency, FX Rate (for international)
+
+Tokenized PAN / Account References (PCI compliance in raw zone)
+
+Timestamp (initiated, authorized, settled, posted)
+
+Status / Lifecycle (pending, authorized, settled, returned, reversed, disputed)
+
+Counterparty Info (payer/payee, masked as needed for PCI/PII)
+
+FI Identifier (multi-tenant: which institution originated)
+
+5. Source Application → Payment Type Mapping
+
+This mapping shows which Jack Henry applications are the likely CDC sources for each payment type in the JHBI raw zone.
+
+Source Application
+
+Payment Types
+
+iPay Solutions
+
+Consumer bill pay, business bill pay, P2P (legacy), card-funded bill pay (CardPay), gift checks, donations, voice payments
+
+JHA PayCenter
+
+RTP send/receive, FedNow send/receive, RfP (both rails), Zelle send/receive, Payrailz P2P routing, Rail Finder smart routing
+
+Payrailz Platform
+
+Pay a Person (P2P), Transfer Money (A2A), Pay a Bill, loan payments, credit card payments, business disbursements
+
+Enterprise Payment Solutions (EPS)
+
+Check 21, ACH (credit/debit), card acceptance (gateway), RDC (Ensenta), SmartPay Biller Direct, SmartPay Express, mRDC, online payments
+
+Card Processing Solutions (CPS)
+
+Credit card txns, debit card txns, prepaid card txns, gift card txns, ATM driving, digital issuance, instant issue, EMV chip
+
+Jack Henry Wires
+
+Domestic wires (FedWire), international wires (Corpay/SWIFT), ISO 20022 messages
+
+Tap2Local
+
+Merchant card-present (tap-to-pay NFC), QR code, payment links
+
+Business Payment Solutions
+
+B2V ACH, payroll, same-day ACH, remittance, government payments, integrated receivables
+
+6. Fraud & Risk Products (Relevant to CDC)
+
+These products generate transaction-level data that may be relevant for the JHBI analytics layer:
+
+Product
+
+Coverage
+
+Financial Crimes Defender
+
+Cloud-native, real-time fraud/AML across all channels. Monitors checks, RDC, transfers, ACH, instant payments. ML/AI analytics.
+
+Payrailz Fraud Monitor
+
+Real-time transaction scoring for P2P, bill pay, A2A. 100% of transactions scored.
+
+Positive Pay / ACH Positive Pay
+
+Commercial check and ACH fraud prevention. Match/no-match decisioning.
+
+AlertCenter
+
+Check fraud detection integrated with Teller Capture. Stimulus check fraud detection.
+
+iPay ESM (Gladiator)
+
+Bill pay fraud monitoring and regulatory compliance.
+
+Zelle Token Validation
+
+Compliance validation for Zelle tokens.
+
+7. Research Notes & Caveats
+
+1. Product naming: After the 2022 brand refresh, all products are under the Jack Henry brand. Legacy names (ProfitStars, Jack Henry Banking) may still appear in source system data and APIs.
+
+2. The “6 or 7 payment applications” referenced in the JHBI plan likely correspond to: iPay Solutions, JHA PayCenter, Payrailz Platform, Enterprise Payment Solutions (EPS), Card Processing Solutions (CPS), Jack Henry Wires, and possibly Tap2Local or Business Payment Solutions as a distinct source.
+
+3. PCI considerations for CDC: Card transactions (CPS, Tap2Local, iPay CardPay, EPS gateway) will contain PANs that must be tokenized before landing in the raw zone. Consider tokenization at the CDC layer or immediately upon ingestion.
+
+4. Multi-tenant isolation: Each FI client will have its own transaction data. The raw zone schema must include FI identifiers, and the GCP architecture should enforce tenant isolation (separate datasets, row-level security, or similar).
+
+5. ISO 20022: Jack Henry Wires supports ISO 20022 / FAIM 4.0. As more rails adopt ISO 20022 (FedNow is native, RTP is transitioning), the unified schema may benefit from aligning with ISO 20022 message structures.
+
+6. Further research recommended: Jack Henry developer docs at jackhenry.dev contain API schemas and data models that would be valuable for mapping source fields to the JHBI unified schema. The 10-K SEC filings provide additional detail on product segmentation.
